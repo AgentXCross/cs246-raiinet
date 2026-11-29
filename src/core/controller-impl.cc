@@ -40,6 +40,12 @@ void Controller::run() {
 
         execute_command(command);
     }
+
+    if (game.is_game_over()) {
+        std::cout << "Player "
+                  << (game.winner() == PlayerID::P1 ? 1 : 2)
+                  << " wins!\n";
+    }
 }
 
 void Controller::execute_command(const std::string &command) {
