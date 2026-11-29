@@ -52,7 +52,6 @@ void TextDisplay::print_player(PlayerID player) const {
 
 void TextDisplay::print_board() const {
     int chars_per_row{8};
-    int total_board_tiles{64};
 
     out << "========\n";
     for (int row{0}; row < chars_per_row; ++row) {
