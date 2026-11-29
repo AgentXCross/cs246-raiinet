@@ -46,6 +46,8 @@ void TextDisplay::print_player(PlayerID player) const {
             out << "\n";
         }
     }
+
+    out << "\n";
 }
 
 void TextDisplay::print_board() const {
