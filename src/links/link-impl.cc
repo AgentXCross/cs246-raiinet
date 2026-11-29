@@ -11,6 +11,11 @@ char Link::get_id() const {
     return id;
 }
 
+char get_type_as_char() const {
+    if (type == LinkType::DATA) return 'D';
+    else return 'V';
+}
+
 LinkType Link::get_visible_type() const {
     return type;
 }

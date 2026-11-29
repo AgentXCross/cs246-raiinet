@@ -1,4 +1,5 @@
 export module link;
+
 import types;
 
 export class Link {
@@ -13,6 +14,7 @@ public:
     virtual ~Link() = default;
 
     virtual char get_id() const;
+    virtual char get_type_as_char() const;
     virtual LinkType get_visible_type() const;
     virtual LinkType get_type() const;
     virtual int get_strength() const;

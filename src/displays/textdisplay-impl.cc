@@ -1,74 +1,78 @@
 module textdisplay;
 
-import <ostream>;
 import <vector>;
 
 import link;
+impor types;
 
-TextDisplay::TextDisplay(Subject *game, std::ostream &out, PlayerID viewer):
+TextDisplay::TextDisplay(Subject *game, std::ostream &out):
     game{game},
     out{out},
-    viewer{viewer}
 {
     game->attach(this);
     notify();
 }
 
-void TextDisplay::notify() {
-    out << *this;
+void TextDisplay::print_player(PlayerID player) const {
+    PlayerID curr_player{game->get_current_player()};
+
+    out << "Player " << (player == PlayerID::P1 ? 1 : 2) << ":\n";
+    out << "Downloaded: " << game->get_downloaded_data(player)
+        << "D, " << game->get_downloaded_viruses(player) << "V\n";
+    out << "Abilities: " << game->num_abilities_left(player) << "\n";
+
+    const std::vector<const Link *> links{game->get_player_links(player)};
+    int halfway_idx{3};
+    int num_links{8};
+
+    for (int i{0}; i < num_links; ++i) {
+        if (links[i]->is_revealed() || is_own_link(curr_player, links[i]->get_id())) {
+            out << links[i]->get_id() << ": " 
+                << links[i]->get_type_as_char() << links[i]->get_strength() << " ";
+        } else {
+            out << links[i]->get_id() << ": " 
+                << " ? ";
+        }
+
+        if (i == halfway_idx) {
+            out << "\n";
+        }
+    }
 }
 
-std::ostream &operator<<(std::ostream &os, const TextDisplay &td) {
-    const auto print_player = [&os, &td](PlayerID player) {
-        os << "Player " << (player == PlayerID::P1 ? 1 : 2) << ":\n";
-        os << "Downloaded: " << td.game->get_downloaded_data(player)
-            << "D, " << td.game->get_downloaded_viruses(player) << "V\n";
+void TextDisplay::print_board() const {
+    int chars_per_row{8};
+    int total_board_tiles{64};
 
-        int remaining_abilities{0};
-        for (int ability_id{1}; ability_id <= abilities_per_player; ++ability_id) {
-            if (!td.game->is_ability_used(player, ability_id)) {
-                ++remaining_abilities;
-            }
-        }
-        os << "Abilities: " << remaining_abilities << '\n';
+    out << "========\n";
+    for (int row{0}; row < chars_per_row; ++row) {
+        for (int col{0}; col < chars_per_row; ++col) {
+            const Link *link{game->get_link_at(row, col)};
+            PlayerID firewall_owner{PlayerID::P1};
 
-        const std::vector<const Link *> links{td.game->get_player_links(player)};
-        for (std::size_t i{0}; i < links.size(); ++i) {
-            if (i != 0) os << (i % 4 == 0 ? '\n' : ' ');
-            const Link *link{links[i]};
-            os << link->get_id() << ": ";
-            if (!GameDisplay::is_visible(*link, td.viewer)) {
-                os << '?';
-                continue;
-            }
-
-            PlayerID owner{};
-            owner_of(link->get_id(), owner);
-            const LinkType type{owner == td.viewer
-                ? link->get_type()
-                : link->get_visible_type()};
-            os << (type == LinkType::DATA ? 'D' : 'V') << link->get_strength();
-        }
-        os << '\n';
-    };
-
-    print_player(PlayerID::P1);
-    os << "========\n";
-    for (int row{0}; row < 8; ++row) {
-        for (int col{0}; col < 8; ++col) {
-            const Link *link{td.game->get_link_at(row, col)};
             if (link != nullptr) {
-                os << link->get_id();
-            } else if (td.game->is_server_port(row, col)) {
-                os << 'S';
+                out << link->get_id();
+            } else if (is_server_port(row, col)) {
+                out << 'S';
+            } else if (firewall_at(row, col, firewall_owner)) {
+                if (firewall_owner == PlayerID::P1) {
+                    out << 'm';
+                } else {
+                    out << 'n';
+                }
             } else {
-                PlayerID firewall_owner{};
-                os << (td.game->firewall_at(row, col, firewall_owner) ? '#' : '.');
+                out << '.';
             }
         }
-        os << '\n';
+
+        out << "\n";
     }
-    os << "========\n";
+
+    out << "========\n";
+}
+
+void TextDisplay::notify() {
+    print_player(PlayerID::P1);
+    print_board();
     print_player(PlayerID::P2);
-    return os;
 }

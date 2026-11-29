@@ -8,9 +8,6 @@ import types;
 
 export class Board {
 private:
-    static const int rows{8};
-    static const int cols{8};
-
     std::vector<Link *> grid; // flat rows * cols grid of non-owning pointers
 
     // P1 is the player on the top, P2 on the bottom
@@ -27,6 +24,9 @@ private:
     bool has_enemy_firewall(Position pos, PlayerID player_id) const;
 
 public:
+    static const int rows{8};
+    static const int cols{8};
+    
     Board();
 
     bool in_bounds(int row, int col) const;

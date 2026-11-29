@@ -178,6 +178,27 @@ bool Game::is_ability_used_this_turn() const {
     return ability_used_this_turn;
 }
 
+int Game::num_abilities_left(PlayerID id) const {
+    int total_starting_abilities{5};
+    int abilities_left{0};
+
+    if (id == PlayerID::P1) {
+        for (int i{0}; i < total_starting_abilities; ++i) {
+            if (!player_1.get_ability(i).is_used()) {
+                ++abilities_left;
+            }
+        }
+    } else {
+        for (int i{0}; i < total_starting_abilities; ++i) {
+            if (!player_2.get_ability(i).is_used()) {
+                ++abilities_left;
+            }
+        }
+    }
+
+    return abilities_left;
+}
+
 
 // Ability Context operations
 

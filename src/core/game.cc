@@ -74,6 +74,7 @@ public:
     std::string get_ability_name(PlayerID id, int ability_id) const override;
     bool is_ability_used(PlayerID id, int ability_id) const override;
     bool is_ability_used_this_turn() const override;
+    int num_abilities_left(PlayerID id) const override;
 
     // AbilityContext: operations abilities can request
     bool boost_link(AbilityTarget target) override;

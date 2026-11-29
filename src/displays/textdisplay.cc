@@ -11,18 +11,16 @@ export class TextDisplay : public GameDisplay {
 protected:
     Subject *game;
     std::ostream &out;
-    PlayerID viewer;
-    
+
+    void print_player(PlayerID player) const;
+    void print_board(const);
+
 public:
     TextDisplay(
         Subject *game,
         std::ostream &out,
-        PlayerID viewer{PlayerID::P1}
     );
 
-    // Pull data from the Subject
+    // Pull data from the Subject, and print
     void notify() override;
-
-    // Writes the current board and player information to the stream.
-    friend std::ostream &operator<<(std::ostream &os, const TextDisplay &td);
 };
