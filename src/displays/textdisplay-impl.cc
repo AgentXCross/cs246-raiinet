@@ -36,7 +36,7 @@ void TextDisplay::print_player(PlayerID player) const {
                 own_link ? link->get_type() : link->get_visible_type()
             };
 
-            out << (type == LinkType::DATA ? 'D' : 'V')
+            out << (display_type == LinkType::DATA ? 'D' : 'V')
                 << link->get_strength() << " ";
         } else {
             out << "?  ";
