@@ -94,14 +94,16 @@ int main(int argc, char *argv[]) {
     try {
         Game game{p1_links, p2_links, ability1, ability2};
         
-        TextDisplay display{&game, std::cout};
+        TextDisplay text_display{&game, std::cout};
         Controller controller{game};
 
         if (graphics) {
-            GraphicsDisplay display{&game};
-        } 
-
-        controller.run();
+            GraphicsDisplay graphics_display{&game};
+            controller.run();
+        } else {
+            controller.run();
+        }
+        
     } catch (const std::exception &e) {
         std::cerr << e.what() << "\n";
         std::cerr << "This should not have happened. Check implementation.\n";
