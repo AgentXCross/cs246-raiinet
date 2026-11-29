@@ -14,7 +14,6 @@ SRC = \
     src/core/board.cc \
     src/core/board-impl.cc \
     src/displays/gamedisplay.cc \
-    src/displays/gamedisplay-impl.cc \
     src/core/subject.cc \
     src/core/player.cc \
     src/core/player-impl.cc \

@@ -4,6 +4,8 @@ import <string>;
 
 import link;
 
+
+// Can't use globals or constexpr
 namespace {
 constexpr int window_width{500};
 constexpr int window_height{500};
@@ -13,10 +15,9 @@ constexpr int cell_size{48};
 constexpr int cell_padding{2};
 }
 
-GraphicsDisplay::GraphicsDisplay(Subject *game, PlayerID viewer):
+GraphicsDisplay::GraphicsDisplay(Subject *game):
     game{game},
-    window{window_width, window_height},
-    viewer{viewer}
+    window{window_width, window_height}
 {
     game->attach(this);
     notify();
@@ -40,19 +41,20 @@ void GraphicsDisplay::drawBoard() {
 
     for (int row{0}; row < 8; ++row) {
         for (int col{0}; col < 8; ++col) {
-            const int screen_row{viewer == PlayerID::P1 ? row : 7 - row};
-            const int screen_col{viewer == PlayerID::P1 ? col : 7 - col};
-            const int x{board_x + screen_col * cell_size};
-            const int y{board_y + screen_row * cell_size};
+            const int x{board_x + col * cell_size};
+            const int y{board_y + row * cell_size};
             const Link *link{game->get_link_at(row, col)};
 
             if (link != nullptr) {
-                const bool visible{is_visible(*link, viewer)};
-                PlayerID owner{};
-                owner_of(link->get_id(), owner);
-                const LinkType type{owner == viewer
-                    ? link->get_type()
-                    : link->get_visible_type()};
+                PlayerID curr_player{game->get_current_player()};
+                bool own_link{is_own_link(curr_player, link->get_id())};
+
+                bool visible{own_link || link->is_revealed()};
+
+                LinkType type{
+                    own_link ? link->get_type() : link->get_visible_type()
+                };
+
                 drawLink(x, y, link->get_id(), visible, type);
             } else if (game->is_server_port(row, col)) {
                 window.fillRectangle(
