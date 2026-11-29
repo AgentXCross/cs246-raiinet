@@ -26,6 +26,9 @@ private:
     // Flips current player, called at end of move
     void next_turn();
 
+    bool is_link_on_board(const Link *link) const;
+    Link *get_link_by_id(char id);
+
 public:
     Game(
         const std::vector<LinkSetup> &p1_links,
