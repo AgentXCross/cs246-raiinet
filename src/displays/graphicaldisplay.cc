@@ -10,11 +10,11 @@ export class GraphicsDisplay : public GameDisplay {
 protected:
     Subject *game;
     Xwindow window;
-    // previous-frame cache (e.g. std::array<char, 64> lastSymbols) for partial redraws
+    PlayerID viewer;
     void drawBoard();
-    void drawLink(int x, int y, char symbol, bool visible /*, LinkType type */);
+    void drawLink(int x, int y, char symbol, bool visible, LinkType type);
     void drawPlayerInfo(PlayerID who);
 public:
-    explicit GraphicsDisplay(Subject *game);
+    explicit GraphicsDisplay(Subject *game, PlayerID viewer = PlayerID::P1);
     void notify() override;
 };
