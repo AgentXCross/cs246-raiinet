@@ -21,6 +21,11 @@ private:
     static const int num_links{8};
     static const int num_abilities{5};
 
+    std::vector<bool> boosted{std::vector<bool>(num_links, false)};
+    std::vector<bool> shielded{std::vector<bool>(num_links, false)};
+    std::vector<bool> disguised{std::vector<bool>(num_links, false)};
+    std::vector<bool> strengthened{std::vector<bool>(num_links, false)};
+
 public:
     Player(
         PlayerID id,

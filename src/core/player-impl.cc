@@ -1,6 +1,7 @@
 module player;
 
 import <stdexcept>;
+import <iostream>;
 
 import linkdecorator;
 
@@ -157,46 +158,78 @@ int Player::get_downloaded_viruses() const {
 
 // Decoration
 Link *Player::boost_link(char id) {
-    for (auto &link : links) {
-        if (link->get_id() == id) {
-            link = std::make_unique<BoostedLink>(std::move(link));
-            return link.get();
-        }
+    char offset{(this->id == PlayerID::P1) ? 'a' : 'A'};
+    int index{id - offset};
+
+    if (id < offset || id >= offset + num_links) {
+        return nullptr;
     }
 
-    return nullptr;
+    if (boosted[index] == true) {
+        std::cerr << "You can only boost a link once\n";
+        return nullptr;
+    }
+
+    links[index] = std::make_unique<BoostedLink>(std::move(links[index]));
+    boosted[index] = true;
+
+    return links[index].get();
 }
 
 Link *Player::shield_link(char id) {
-    for (auto &link : links) {
-        if (link->get_id() == id) {
-            link = std::make_unique<ShieldedLink>(std::move(link));
-            return link.get();
-        }
+    char offset{(this->id == PlayerID::P1) ? 'a' : 'A'};
+    int index{id - offset};
+
+    if (id < offset || id >= offset + num_links) {
+        return nullptr;
     }
 
-    return nullptr;
+    if (shielded[index] == true) {
+        std::cerr << "You can only shield a link once\n";
+        return nullptr;
+    }
+
+    links[index] = std::make_unique<ShieldedLink>(std::move(links[index]));
+    shielded[index] = true;
+
+    return links[index].get();
 }
 
 Link *Player::disguise_link(char id) {
-    for (auto &link : links) {
-        if (link->get_id() == id) {
-            link = std::make_unique<DisguisedLink>(std::move(link));
-            return link.get();
-        }
+    char offset{(this->id == PlayerID::P1) ? 'a' : 'A'};
+    int index{id - offset};
+
+    if (id < offset || id >= offset + num_links) {
+        return nullptr;
     }
 
-    return nullptr;
+    if (disguised[index] == true) {
+        std::cerr << "You can only disguise a link once\n";
+        return nullptr;
+    }
+
+    links[index] = std::make_unique<DisguisedLink>(std::move(links[index]));
+    disguised[index] = true;
+
+    return links[index].get();
 }
 
 Link *Player::strengthen_link(char id) {
-    for (auto &link : links) {
-        if (link->get_id() == id) {
-            link = std::make_unique<StrengthenedLink>(std::move(link));
-            return link.get();
-        }
+    char offset{(this->id == PlayerID::P1) ? 'a' : 'A'};
+    int index{id - offset};
+
+    if (id < offset || id >= offset + num_links) {
+        return nullptr;
     }
 
-    return nullptr;
+    if (strengthened[index] == true) {
+        std::cerr << "You can only strengthen a link once\n";
+        return nullptr;
+    }
+
+    links[index] = std::make_unique<StrengthenedLink>(std::move(links[index]));
+    strengthened[index] = true;
+
+    return links[index].get();
 }
 

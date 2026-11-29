@@ -17,7 +17,7 @@ public:
     TextDisplay(
         Subject *game,
         std::ostream &out,
-        PlayerID viewer = PlayerID::P1
+        PlayerID viewer{PlayerID::P1}
     );
 
     // Pull data from the Subject
