@@ -3,11 +3,11 @@ module textdisplay;
 import <vector>;
 
 import link;
-impor types;
+import types;
 
 TextDisplay::TextDisplay(Subject *game, std::ostream &out):
     game{game},
-    out{out},
+    out{out}
 {
     game->attach(this);
     notify();
@@ -26,12 +26,20 @@ void TextDisplay::print_player(PlayerID player) const {
     int num_links{8};
 
     for (int i{0}; i < num_links; ++i) {
-        if (links[i]->is_revealed() || is_own_link(curr_player, links[i]->get_id())) {
-            out << links[i]->get_id() << ": " 
-                << links[i]->get_type_as_char() << links[i]->get_strength() << " ";
+        const Link *link{links[i]};
+        bool own_link{is_own_link(curr_player, link->get_id())};
+
+        out << link->get_id() << ": ";
+
+        if (own_link || link->is_revealed()) {
+            LinkType display_type{
+                own_link ? link->get_type() : link->get_visible_type()
+            };
+
+            out << (type == LinkType::DATA ? 'D' : 'V')
+                << link->get_strength() << " ";
         } else {
-            out << links[i]->get_id() << ": " 
-                << " ? ";
+            out << "?  ";
         }
 
         if (i == halfway_idx) {
@@ -52,13 +60,13 @@ void TextDisplay::print_board() const {
 
             if (link != nullptr) {
                 out << link->get_id();
-            } else if (is_server_port(row, col)) {
+            } else if (game->is_server_port(row, col)) {
                 out << 'S';
-            } else if (firewall_at(row, col, firewall_owner)) {
+            } else if (game->firewall_at(row, col, firewall_owner)) {
                 if (firewall_owner == PlayerID::P1) {
                     out << 'm';
                 } else {
-                    out << 'n';
+                    out << 'w';
                 }
             } else {
                 out << '.';

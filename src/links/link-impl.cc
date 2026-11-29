@@ -11,7 +11,7 @@ char Link::get_id() const {
     return id;
 }
 
-char get_type_as_char() const {
+char Link::get_type_as_char() const {
     if (type == LinkType::DATA) return 'D';
     else return 'V';
 }

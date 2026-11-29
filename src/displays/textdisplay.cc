@@ -13,12 +13,12 @@ protected:
     std::ostream &out;
 
     void print_player(PlayerID player) const;
-    void print_board(const);
+    void print_board() const;
 
 public:
     TextDisplay(
         Subject *game,
-        std::ostream &out,
+        std::ostream &out
     );
 
     // Pull data from the Subject, and print

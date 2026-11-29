@@ -179,24 +179,17 @@ bool Game::is_ability_used_this_turn() const {
 }
 
 int Game::num_abilities_left(PlayerID id) const {
+    const Player &player{id == PlayerID::P1 ? player_1 : player_2};
     int total_starting_abilities{5};
-    int abilities_left{0};
+    int remaining{0};
 
-    if (id == PlayerID::P1) {
-        for (int i{0}; i < total_starting_abilities; ++i) {
-            if (!player_1.get_ability(i).is_used()) {
-                ++abilities_left;
-            }
-        }
-    } else {
-        for (int i{0}; i < total_starting_abilities; ++i) {
-            if (!player_2.get_ability(i).is_used()) {
-                ++abilities_left;
-            }
+    for (int i{1}; i <= total_starting_abilities; ++i) {
+        if (!player.get_ability(i)->is_used()) {
+            ++remaining;
         }
     }
 
-    return abilities_left;
+    return remaining;
 }
 
 
