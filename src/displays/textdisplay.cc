@@ -11,9 +11,14 @@ export class TextDisplay : public GameDisplay {
 protected:
     Subject *game;
     std::ostream &out;
+    PlayerID viewer;
     
 public:
-    TextDisplay(Subject *game, std::ostream &out);
+    TextDisplay(
+        Subject *game,
+        std::ostream &out,
+        PlayerID viewer = PlayerID::P1
+    );
 
     // Pull data from the Subject
     void notify() override;

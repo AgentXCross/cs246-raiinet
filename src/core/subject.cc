@@ -16,6 +16,8 @@ public:
 
     virtual PlayerID get_current_player() const = 0;
     virtual const Link *get_link_at(int row, int col) const = 0;
+    virtual bool is_server_port(int row, int col) const = 0;
+    virtual bool firewall_at(int row, int col, PlayerID &owner) const = 0;
     virtual std::vector<const Link *> get_player_links(PlayerID id) const = 0;
 
     virtual int get_downloaded_data(PlayerID id) const = 0;

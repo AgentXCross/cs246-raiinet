@@ -8,6 +8,7 @@ import <exception>;
 
 import game;
 import controller;
+import textdisplay;
 import types;
 import setup;
 
@@ -91,13 +92,12 @@ int main(int argc, char *argv[]) {
     // ================= Game Construction and Game Run =============
     try {
         Game game{p1_links, p2_links, ability1, ability2};
+        TextDisplay display{&game, std::cout};
         Controller controller{game};
-
         controller.run();
-
     } catch (const std::exception &e) {
         std::cerr << e.what() << "\n";
-        std::cerr << "Unexpected error. Check implementation.\n";
+        std::cerr << "This should not have happened. Check implementation.\n";
         return 1;
     }
 

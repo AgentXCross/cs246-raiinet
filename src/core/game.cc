@@ -26,8 +26,6 @@ private:
     // Flips current player, called at end of move
     void next_turn();
 
-    bool is_link_on_board(const Link *link) const;
-    Link *get_link_by_id(char id);
 public:
     Game(
         const std::vector<LinkSetup> &p1_links,
@@ -56,13 +54,15 @@ public:
     // Make sure this function is only called when is_game_over() == true
     PlayerID winner() const;
 
-    // Observer Design Pattern
+    // Observer pattern
     void attach(GameDisplay *display) override;
     void notify_displays() override;
 
     // Subject: read-only queries for displays
     PlayerID get_current_player() const override;
     const Link *get_link_at(int row, int col) const override;
+    bool is_server_port(int row, int col) const override;
+    bool firewall_at(int row, int col, PlayerID &owner) const override;
     std::vector<const Link *> get_player_links(PlayerID id) const override;
 
     int get_downloaded_data(PlayerID id) const override;
