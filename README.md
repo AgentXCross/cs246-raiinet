@@ -11,8 +11,9 @@ raiinet/
 │   └── types.cc                // Shared data structures + shared helpers
 ├── docs/                       // UML Diagram, Plan of Attack
 ├── notes/                      // Code Conventions, Checklist, Rough Draft
-├── tests/                      // Test Suite
-├── setup.cc                    // Main program setup functionality
+├── unit_tests/                 // Unit Tests
+├── integration_test/           // Integration Tests
+├── setup.cc                    // Command-Line Argument Setup
 ├── main.cc                     // Main program
 └── Makefile
 ```
