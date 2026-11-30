@@ -20,7 +20,7 @@ export class Controller {
 private:
     Game &game;
     bool running{true};
-    bool executing_sequence{false};
+    bool in_sequence{false};
 
     // Reads in a command from standard input, validates input
     // The following checks do NOT need to be checked again after execute_command

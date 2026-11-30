@@ -241,11 +241,11 @@ void Controller::execute_command(const std::string &command) {
 }
 
 void Controller::execute_sequence(const std::string &file) {
-    if (executing_sequence) {
-        std::cerr << "Cannot execute a sequence inside another sequence\n";
+    if (in_sequence) {
+        std::cerr << "Nested sequences are not allowed.\n";
         return;
     }
-    
+
     std::ifstream ifs{file};
 
     if (!ifs) {
@@ -253,11 +253,12 @@ void Controller::execute_sequence(const std::string &file) {
         return;
     }
 
-    executing_sequence = false;
-
+    in_sequence = true;
     std::string input_line{};
 
     while (running && !game.is_game_over() && std::getline(ifs, input_line)) {
         execute_command(input_line);
     }
+
+    in_sequence = false;
 }

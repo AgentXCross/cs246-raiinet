@@ -14,6 +14,14 @@ import types;
 import setup;
 
 /*
+Command-Line Arguments:
+-ability1 <order>
+-ability2 <order>
+-link1 <placement-file>
+-link2 <order>
+-graphics
+
+
 Ability Letters:
     L: LinkBoost
     F: Firewall
