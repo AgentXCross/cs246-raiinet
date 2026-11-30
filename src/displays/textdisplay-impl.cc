@@ -84,4 +84,5 @@ void TextDisplay::notify() {
     print_player(PlayerID::P1);
     print_board();
     print_player(PlayerID::P2);
+    out << "\n\n";
 }

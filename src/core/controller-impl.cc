@@ -92,8 +92,6 @@ void Controller::execute_command(const std::string &command) {
     } else if (action == "abilities") {
         PlayerID curr_player{game.get_current_player()};
         const int num_abilities{5};
-
-        std::cout << "\n";
         
         for (int i{1}; i <= num_abilities; ++i) {
             std::cout << std::boolalpha << "\t" << i << ". " 

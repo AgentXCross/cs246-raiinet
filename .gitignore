@@ -1,4 +1,3 @@
 gcm.cache/
 raiinet
-.out
-.sh
+*.out

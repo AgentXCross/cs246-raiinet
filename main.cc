@@ -15,11 +15,11 @@ import setup;
 
 /*
 Command-Line Arguments:
--ability1 <order>
+-ability1 <order> (default order is LFDSP)
 -ability2 <order>
--link1 <placement-file>
--link2 <order>
--graphics
+-link1 <placement-file> (ex: V1 D4 V3 V2 D3 V4 D2 D1)
+-link2 <placement-file> 
+-graphics 
 
 
 Ability Letters:
