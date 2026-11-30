@@ -253,6 +253,8 @@ void Controller::execute_sequence(const std::string &file) {
         return;
     }
 
+    executing_sequence = false;
+
     std::string input_line{};
 
     while (running && !game.is_game_over() && std::getline(ifs, input_line)) {
