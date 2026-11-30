@@ -3,30 +3,30 @@ TARGET = raiinet
 
 # Source files
 SRC = \
-    src/types.cc \
-    src/links/link.cc \
-    src/links/link-impl.cc \
-    src/links/linkdecorator.cc \
-    src/links/linkdecorator-impl.cc \
-    src/abilities/abilitycontext.cc \
-    src/abilities/ability.cc \
-    src/abilities/ability-impl.cc \
-    src/core/board.cc \
-    src/core/board-impl.cc \
-    src/displays/gamedisplay.cc \
-    src/core/subject.cc \
-    src/core/player.cc \
-    src/core/player-impl.cc \
-    src/core/game.cc \
-    src/core/game-impl.cc \
-    src/core/controller.cc \
-    src/core/controller-impl.cc \
-    src/displays/window.cc \
-    src/displays/window-impl.cc \
-    src/displays/textdisplay.cc \
-    src/displays/textdisplay-impl.cc \
-    src/displays/graphicaldisplay.cc \
-    src/displays/graphicaldisplay-impl.cc \
+    types.cc \
+    link.cc \
+    link-impl.cc \
+    linkdecorator.cc \
+    linkdecorator-impl.cc \
+    abilitycontext.cc \
+    ability.cc \
+    ability-impl.cc \
+    board.cc \
+    board-impl.cc \
+    gamedisplay.cc \
+    subject.cc \
+    player.cc \
+    player-impl.cc \
+    game.cc \
+    game-impl.cc \
+    controller.cc \
+    controller-impl.cc \
+    window.cc \
+    window-impl.cc \
+    textdisplay.cc \
+    textdisplay-impl.cc \
+    graphicaldisplay.cc \
+    graphicaldisplay-impl.cc \
     setup.cc \
     setup-impl.cc \
     main.cc
