@@ -56,7 +56,11 @@ export bool is_opponent_link(PlayerID player, char link_id) {
 }
 
 export bool is_own_link(PlayerID player, char link_id) {
-    return !is_opponent_link(player, link_id);
+    if (player == PlayerID::P1) {
+        return link_id >= 'a' && link_id <= 'h';
+    }
+
+    return link_id >= 'A' && link_id <= 'H';
 }
 
 export PlayerID opponent_of(PlayerID player) {

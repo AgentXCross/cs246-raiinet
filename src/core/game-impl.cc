@@ -219,6 +219,11 @@ bool Game::boost_link(AbilityTarget target) {
     char *id{std::get_if<char>(&target)};
     if (id == nullptr) return false; // wasn't the correct type
 
+    PlayerID owner{};
+    if (!owner_of(*id, owner) || owner != current_player) {
+        return false;
+    }
+
     Link *target_link{get_link_by_id(*id)};
     if (target_link == nullptr) return false;
 
@@ -259,6 +264,11 @@ bool Game::download_opponent_link(AbilityTarget target) {
     char *id{std::get_if<char>(&target)};
     if (id == nullptr) return false; // wasn't the correct type
 
+    PlayerID owner{};
+    if (!owner_of(*id, owner) || owner == current_player) {
+        return false;
+    }
+
     // Already know that the link is an opponents
     PlayerID curr_player{current_player};
 
@@ -284,6 +294,11 @@ bool Game::download_opponent_link(AbilityTarget target) {
 bool Game::scan_link(AbilityTarget target) {
     char *id{std::get_if<char>(&target)};
     if (id == nullptr) return false; // wasn't the correct type
+
+    PlayerID owner{};
+    if (!owner_of(*id, owner) || owner == current_player) {
+        return false;
+    }
 
     Link *link_to_reveal{get_link_by_id(*id)};
     if (link_to_reveal == nullptr) return false;
@@ -325,6 +340,11 @@ bool Game::shield_link(AbilityTarget target) {
     char *id{std::get_if<char>(&target)};
     if (id == nullptr) return false; // wasn't the correct type
 
+    PlayerID owner{};
+    if (!owner_of(*id, owner) || owner != current_player) {
+        return false;
+    }
+
     Link *target_link{get_link_by_id(*id)};
     if (target_link == nullptr) return false;
 
@@ -353,6 +373,11 @@ bool Game::disguise_link(AbilityTarget target) {
     char *id{std::get_if<char>(&target)};
     if (id == nullptr) return false; // wasn't the correct type
 
+    PlayerID owner{};
+    if (!owner_of(*id, owner) || owner != current_player) {
+        return false;
+    }
+
     Link *target_link{get_link_by_id(*id)};
     if (target_link == nullptr) return false;
 
@@ -380,6 +405,11 @@ bool Game::disguise_link(AbilityTarget target) {
 bool Game::strengthen_link(AbilityTarget target) {
     char *id{std::get_if<char>(&target)};
     if (id == nullptr) return false; // wasn't the correct type
+
+    PlayerID owner{};
+    if (!owner_of(*id, owner) || owner != current_player) {
+        return false;
+    }
 
     Link *target_link{get_link_by_id(*id)};
     if (target_link == nullptr) return false;
