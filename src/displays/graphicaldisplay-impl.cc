@@ -1,29 +1,48 @@
 module graphicaldisplay;
 
+import <memory>;
 import <string>;
+import <vector>;
 
 import link;
 
-
-// Can't use globals or constexpr
-namespace {
-constexpr int window_width{500};
-constexpr int window_height{500};
-constexpr int board_x{58};
-constexpr int board_y{38};
-constexpr int cell_size{48};
-constexpr int cell_padding{2};
-}
-
 GraphicsDisplay::GraphicsDisplay(Subject *game):
     game{game},
-    window{window_width, window_height}
+    window{window_width, window_height},
+    viewer{PlayerID::P1},
+    follows_current_player{true}
 {
     game->attach(this);
     notify();
 }
 
+GraphicsDisplay::GraphicsDisplay(Subject *game, PlayerID viewer):
+    game{game},
+    window{window_width, window_height},
+    viewer{viewer},
+    follows_current_player{false}
+{
+    game->attach(this);
+    notify();
+}
+
+std::vector<std::unique_ptr<GraphicsDisplay>>
+GraphicsDisplay::create_player_displays(Subject *game) {
+    std::vector<std::unique_ptr<GraphicsDisplay>> displays;
+    displays.emplace_back(
+        std::make_unique<GraphicsDisplay>(game, PlayerID::P1)
+    );
+    displays.emplace_back(
+        std::make_unique<GraphicsDisplay>(game, PlayerID::P2)
+    );
+    return displays;
+}
+
 void GraphicsDisplay::notify() {
+    if (follows_current_player) {
+        viewer = game->get_current_player();
+    }
+
     drawBoard();
     drawPlayerInfo(PlayerID::P1);
     drawPlayerInfo(PlayerID::P2);
@@ -37,21 +56,24 @@ void GraphicsDisplay::drawBoard() {
         8 * cell_size + 2 * cell_padding,
         Xwindow::Black
     );
-    window.drawString(board_x, 24, "RAIInet");
+    window.drawString(board_x, 32, "RAIInet");
 
     for (int row{0}; row < 8; ++row) {
         for (int col{0}; col < 8; ++col) {
-            const int x{board_x + col * cell_size};
-            const int y{board_y + row * cell_size};
+            const int screen_row{
+                viewer == PlayerID::P1 ? row : 7 - row
+            };
+            const int screen_col{
+                viewer == PlayerID::P1 ? col : 7 - col
+            };
+            const int x{board_x + screen_col * cell_size};
+            const int y{board_y + screen_row * cell_size};
             const Link *link{game->get_link_at(row, col)};
 
             if (link != nullptr) {
-                PlayerID curr_player{game->get_current_player()};
-                bool own_link{is_own_link(curr_player, link->get_id())};
-
+                const bool own_link{is_own_link(viewer, link->get_id())};
                 bool visible{own_link || link->is_revealed()};
-
-                LinkType type{
+                const LinkType type{
                     own_link ? link->get_type() : link->get_visible_type()
                 };
 
@@ -65,11 +87,12 @@ void GraphicsDisplay::drawBoard() {
             } else {
                 PlayerID firewall_owner{};
                 if (game->firewall_at(row, col, firewall_owner)) {
+                    const bool owned_by_p1{firewall_owner == PlayerID::P1};
                     window.fillRectangle(
                         x, y, cell_size - cell_padding, cell_size - cell_padding,
-                        Xwindow::Red
+                        owned_by_p1 ? Xwindow::Blue : Xwindow::Red
                     );
-                    window.drawString(x + 16, y + 28, "#");
+                    window.drawString(x + 16, y + 28, owned_by_p1 ? "m" : "w");
                 } else {
                     window.fillRectangle(
                         x, y, cell_size - cell_padding, cell_size - cell_padding,
@@ -95,20 +118,41 @@ void GraphicsDisplay::drawLink(
 
 void GraphicsDisplay::drawPlayerInfo(PlayerID who) {
     const int player_number{who == PlayerID::P1 ? 1 : 2};
-    int remaining_abilities{0};
-    for (int ability_id{1}; ability_id <= abilities_per_player; ++ability_id) {
-        if (!game->is_ability_used(who, ability_id)) {
-            ++remaining_abilities;
-        }
-    }
+    const int y{78 + (player_number - 1) * 226};
+    const std::string heading{"Player " + std::to_string(player_number) + ":"};
+    const std::string downloaded{
+        "Downloaded: " + std::to_string(game->get_downloaded_data(who)) +
+        "D, " + std::to_string(game->get_downloaded_viruses(who)) + "V"
+    };
+    const std::string abilities{
+        "Abilities: " + std::to_string(game->num_abilities_left(who))
+    };
 
-    const int y{442 + (player_number - 1) * 22};
-    window.drawString(
-        board_x,
-        y,
-        "P" + std::to_string(player_number) + ": " +
-            std::to_string(game->get_downloaded_data(who)) + "D " +
-            std::to_string(game->get_downloaded_viruses(who)) + "V, abilities " +
-            std::to_string(remaining_abilities)
-    );
+    window.drawString(info_x, y, heading);
+    window.drawString(info_x, y + 22, downloaded);
+    window.drawString(info_x, y + 44, abilities);
+
+    const std::vector<const Link *> links{game->get_player_links(who)};
+    for (int i{0}; i < 8; ++i) {
+        const Link *link{links[i]};
+        const bool own_link{is_own_link(viewer, link->get_id())};
+        const int col{i / 4};
+        const int row{i % 4};
+        const int x{info_x + col * 145};
+        const int link_y{y + 76 + row * 22};
+        std::string label{1, link->get_id()};
+        label += ": ";
+
+        if (own_link || link->is_revealed()) {
+            const LinkType type{
+                own_link ? link->get_type() : link->get_visible_type()
+            };
+            label += type == LinkType::DATA ? 'D' : 'V';
+            label += std::to_string(link->get_strength());
+        } else {
+            label += '?';
+        }
+
+        window.drawString(x, link_y, label);
+    }
 }

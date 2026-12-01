@@ -106,6 +106,7 @@ int main(int argc, char *argv[]) {
         Controller controller{game};
 
         if (graphics) {
+            // auto displays = GraphicsDisplay::create_player_displays(&game);
             GraphicsDisplay graphics_display{&game};
             controller.run();
         } else {
