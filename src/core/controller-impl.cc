@@ -55,10 +55,10 @@ void Controller::execute_command(const std::string &command) {
     if (!(iss >> action)) return;
 
     if (action == "move") {
-        char link{};
+        std::string link_token{};
         std::string dir{};
 
-        if (!(iss >> link >> dir)) {
+        if (!(iss >> link_token >> dir) || link_token.size() != 1) {
             std::cerr << "Invalid move operands\n";
             return;
         }
@@ -71,6 +71,7 @@ void Controller::execute_command(const std::string &command) {
             return;
         }
 
+        char link{link_token[0]};
         if (!valid_link(link) || !valid_dir(dir)) {
             std::cerr << "Invalid move operands\n";
             return;
@@ -105,7 +106,10 @@ void Controller::execute_command(const std::string &command) {
         int ability_id{0};
         PlayerID curr_player{game.get_current_player()};
 
-        if (!(iss >> ability_id)) {
+        std::string id_token{};
+        iss >> id_token;
+        std::istringstream id_stream{id_token};
+        if (!(id_stream >> ability_id) || !id_stream.eof()) {
             std::cerr << "Invalid ability operand\n";
             return;
         }
