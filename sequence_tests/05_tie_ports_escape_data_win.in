@@ -1,0 +1,25 @@
+ability 1 g
+move g down
+ability 5 E
+move D down
+move D left
+move g down
+ability 1 E
+move E up
+move g down
+ability 2 E
+ability 2 H
+move H down
+move E up
+move g down
+move E up
+ability 3 A
+move b down
+move E up
+move D left
+move b down
+move D up
+move b down
+move D up
+move b down
+board

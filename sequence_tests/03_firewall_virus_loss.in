@@ -1,0 +1,33 @@
+ability 2 0 0
+ability 2 0 3
+ability 2 4 4
+move e down
+ability 1 1 0
+move E up
+ability 1 a
+move a up
+ability 4 H
+move a down
+ability 2 4 4
+ability 2 1 1
+move B up
+ability 1 b
+move e down
+ability 3 c
+move D up
+move e down
+move E up
+ability 4 E
+ability 3 E
+ability 3 B
+move b down
+move E up
+move D right
+ability 5 E
+ability 5 D
+move a down
+move D up
+move b down
+ability 4 f
+move D up
+board

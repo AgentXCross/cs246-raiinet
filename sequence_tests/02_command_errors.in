@@ -1,0 +1,32 @@
+boards
+move a
+move z down
+move a north
+move a down extra
+move A down
+move a left
+move a up
+move a right
+move c right
+move d up
+ability
+ability 0
+ability 6
+ability 1
+ability 1 ab
+ability 1 z
+ability 1 A
+ability 4 a
+ability 2 a
+ability 1 2 3
+ability 2 1x 3
+ability 2 1 x
+ability 2 -1 3
+ability 2 1 8
+sequence
+sequence sequence_tests/does_not_exist.in
+sequence sequence_tests/01_smoke.in
+ability 1a
+move aright
+quit
+abilities
