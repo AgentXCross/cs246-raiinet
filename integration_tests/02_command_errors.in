@@ -24,8 +24,8 @@ ability 2 1 x
 ability 2 -1 3
 ability 2 1 8
 sequence
-sequence sequence_tests/does_not_exist.in
-sequence sequence_tests/01_smoke.in
+sequence integration_tests/does_not_exist.in
+sequence integration_tests/01_smoke.in
 ability 1a
 move aright
 quit
