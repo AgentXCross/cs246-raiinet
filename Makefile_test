@@ -40,7 +40,7 @@ ARGS =
 # ====================================================================== #
 
 COMP = g++-15.2.0
-COMPFLAGS = -Wall -std=c++20 -fmodules-ts -Werror=vla
+COMPFLAGS = -std=c++20 -fmodules-ts -Werror=vla
 MODULEDIR = gcm.cache
 
 all: $(TARGET)

@@ -90,7 +90,7 @@ void GraphicsDisplay::draw_board() {
                     const bool owned_by_p1{firewall_owner == PlayerID::P1};
                     window.fillRectangle(
                         x, y, cell_size - cell_padding, cell_size - cell_padding,
-                        owned_by_p1 ? Xwindow::Blue : Xwindow::Red
+                        owned_by_p1 ? Xwindow::Orange : Xwindow::Magenta
                     );
                     window.drawString(x + 16, y + 28, owned_by_p1 ? "m" : "w");
                 } else {

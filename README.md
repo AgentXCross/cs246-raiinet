@@ -1,7 +1,5 @@
 # CS246 Object-Oriented Software Developement Final Project: RAIInet 
 
-
-
 ## Repo Structure
 ```text
 raiinet/
