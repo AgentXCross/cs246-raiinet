@@ -1,6 +1,5 @@
 module graphicaldisplay;
 
-import <memory>;
 import <string>;
 import <vector>;
 
@@ -58,16 +57,8 @@ void GraphicsDisplay::draw_board() {
     const int links_per_row{8};
     for (int row{0}; row < links_per_row; ++row) {
         for (int col{0}; col < links_per_row; ++col) {
-            // Player 2 is the default viewpoint
-            const int screen_row{
-                viewer == PlayerID::P2 ? row : 7 - row
-            };
-            const int screen_col{
-                viewer == PlayerID::P2 ? col : 7 - col
-            };
-
-            const int x{board_x + screen_col * cell_size};
-            const int y{board_y + screen_row * cell_size};
+            const int x{board_x + col * cell_size};
+            const int y{board_y + row * cell_size};
             const Link *link{game->get_link_at(row, col)};
 
             if (link != nullptr) {
