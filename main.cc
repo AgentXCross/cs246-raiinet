@@ -20,6 +20,7 @@ Command-Line Arguments:
 -link1 <placement-file> (ex: V1 D4 V3 V2 D3 V4 D2 D1)
 -link2 <placement-file> 
 -graphics 
+-dualgraphics
 
 
 Ability Letters:
