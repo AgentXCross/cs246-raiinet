@@ -11,48 +11,55 @@ import <string>;
 
 using namespace std;
 
-Xwindow::Xwindow(int width, int height) {
+Xwindow::Xwindow(int width, int height):
+    colours(10)
+{
     d = XOpenDisplay(NULL);
     if (d == NULL) {
         cerr << "Cannot open display" << endl;
         exit(1);
     }
+
     s = DefaultScreen(d);
-    w = XCreateSimpleWindow(d, RootWindow(d, s), 10, 10, width, height, 1,
-                            BlackPixel(d, s), WhitePixel(d, s));
+    w = XCreateSimpleWindow(
+        d, RootWindow(d, s), 10, 10, width, height, 1,
+        BlackPixel(d, s), WhitePixel(d, s)
+    );
+
     XSelectInput(d, w, ExposureMask | KeyPressMask);
     XMapRaised(d, w);
 
-    Pixmap pix = XCreatePixmap(d,w,width,
-            height,DefaultDepth(d,DefaultScreen(d)));
-    gc = XCreateGC(d, pix, 0,(XGCValues *)0);
-
-    XFlush(d);
-    XFlush(d);
+    // Create the graphics context directly on the window.
+    gc = XCreateGC(d, w, 0, nullptr);
 
     // Set up colours.
     XColor xcolour;
     Colormap cmap;
-    char color_vals[10][10]={"white", "black", "red", "green", "blue", "cyan", "yellow", "magenta", "orange", "brown"};
+    char color_vals[10][10] = {
+        "white", "black", "red", "green", "blue",
+        "cyan", "yellow", "magenta", "orange", "brown"
+    };
 
-    cmap=DefaultColormap(d,DefaultScreen(d));
-    for(int i=0; i < 5; ++i) {
-        XParseColor(d,cmap,color_vals[i],&xcolour);
-        XAllocColor(d,cmap,&xcolour);
-        colours[i]=xcolour.pixel;
+    cmap = DefaultColormap(d, DefaultScreen(d));
+
+    for (int i{0}; i < 10; ++i) {
+        XParseColor(d, cmap, color_vals[i], &xcolour);
+        XAllocColor(d, cmap, &xcolour);
+        colours[i] = xcolour.pixel;
     }
 
-    XSetForeground(d,gc,colours[Black]);
+    XSetForeground(d, gc, colours[Black]);
 
     // Make window non-resizeable.
     XSizeHints hints;
-    hints.flags = (USPosition | PSize | PMinSize | PMaxSize );
+    hints.flags = (USPosition | PSize | PMinSize | PMaxSize);
     hints.height = hints.base_height = hints.min_height = hints.max_height = height;
     hints.width = hints.base_width = hints.min_width = hints.max_width = width;
     XSetNormalHints(d, w, &hints);
 
-    XSynchronize(d,True);
+    XSynchronize(d, True);
 
+    XFlush(d);
     usleep(1000);
 }
 
