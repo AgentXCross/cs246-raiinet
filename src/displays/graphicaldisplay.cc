@@ -10,7 +10,7 @@ import xwindow;
 
 
 export class GraphicsDisplay : public GameDisplay {
-  protected:
+protected:
     const int window_width{675};
     const int window_height{500};
     const int board_x{20};
@@ -22,19 +22,18 @@ export class GraphicsDisplay : public GameDisplay {
     Subject *game;
     Xwindow window;
     PlayerID viewer;
-    bool follows_current_player;
+    bool show_active_player_info; 
+    // With the dual display, the viewer players information is always shown
+    // With the single display, the information must adjust
 
-    void drawBoard();
-    void drawLink(int x, int y, char symbol, bool visible, LinkType type);
-    void drawPlayerInfo(PlayerID who);
+    void draw_board();
+    void draw_link(int x, int y, char symbol, bool visible, LinkType type);
+    void draw_player_info(PlayerID who);
 
-  public:
+public:
     explicit GraphicsDisplay(Subject *game);
-    GraphicsDisplay(Subject *game, PlayerID viewer);
-
-    // The caller owns both displays and must keep them alive with the game.
-    static std::vector<std::unique_ptr<GraphicsDisplay>>
-    create_player_displays(Subject *game);
+    explicit GraphicsDisplay(Subject *game, PlayerID viewer);
+    // the viewer is the player on the bottom, default PlayerID::P2
 
     void notify() override;
 };

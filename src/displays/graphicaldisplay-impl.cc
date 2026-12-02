@@ -9,8 +9,8 @@ import link;
 GraphicsDisplay::GraphicsDisplay(Subject *game):
     game{game},
     window{window_width, window_height},
-    viewer{PlayerID::P1},
-    follows_current_player{true}
+    viewer{PlayerID::P2},
+    show_active_player_info{true}
 {
     game->attach(this);
     notify();
@@ -20,35 +20,27 @@ GraphicsDisplay::GraphicsDisplay(Subject *game, PlayerID viewer):
     game{game},
     window{window_width, window_height},
     viewer{viewer},
-    follows_current_player{false}
+    show_active_player_info{false}
 {
     game->attach(this);
     notify();
 }
 
-std::vector<std::unique_ptr<GraphicsDisplay>>
-GraphicsDisplay::create_player_displays(Subject *game) {
-    std::vector<std::unique_ptr<GraphicsDisplay>> displays;
-    displays.emplace_back(
-        std::make_unique<GraphicsDisplay>(game, PlayerID::P1)
-    );
-    displays.emplace_back(
-        std::make_unique<GraphicsDisplay>(game, PlayerID::P2)
-    );
-    return displays;
-}
-
 void GraphicsDisplay::notify() {
-    if (follows_current_player) {
-        viewer = game->get_current_player();
-    }
+    draw_board(); // already overrides the graphical display
 
-    drawBoard();
-    drawPlayerInfo(PlayerID::P1);
-    drawPlayerInfo(PlayerID::P2);
+    window.fillRectangle(
+        info_x - 5, 50,
+        window_width - info_x + 5,
+        window_height - 50,
+        Xwindow::White
+    );
+
+    draw_player_info(PlayerID::P1);
+    draw_player_info(PlayerID::P2);
 }
 
-void GraphicsDisplay::drawBoard() {
+void GraphicsDisplay::draw_board() {
     window.fillRectangle(
         board_x - cell_padding,
         board_y - cell_padding,
@@ -58,26 +50,34 @@ void GraphicsDisplay::drawBoard() {
     );
     window.drawString(board_x, 32, "RAIInet");
 
-    for (int row{0}; row < 8; ++row) {
-        for (int col{0}; col < 8; ++col) {
+    // information_viewer is who is viewing the board
+    const PlayerID information_viewer{
+        show_active_player_info ? game->get_current_player() : viewer
+    };
+
+    const int links_per_row{8};
+    for (int row{0}; row < links_per_row; ++row) {
+        for (int col{0}; col < links_per_row; ++col) {
+            // Player 2 is the default viewpoint
             const int screen_row{
-                viewer == PlayerID::P1 ? row : 7 - row
+                viewer == PlayerID::P2 ? row : 7 - row
             };
             const int screen_col{
-                viewer == PlayerID::P1 ? col : 7 - col
+                viewer == PlayerID::P2 ? col : 7 - col
             };
+
             const int x{board_x + screen_col * cell_size};
             const int y{board_y + screen_row * cell_size};
             const Link *link{game->get_link_at(row, col)};
 
             if (link != nullptr) {
-                const bool own_link{is_own_link(viewer, link->get_id())};
+                const bool own_link{is_own_link(information_viewer, link->get_id())};
                 bool visible{own_link || link->is_revealed()};
                 const LinkType type{
                     own_link ? link->get_type() : link->get_visible_type()
                 };
 
-                drawLink(x, y, link->get_id(), visible, type);
+                draw_link(x, y, link->get_id(), visible, type);
             } else if (game->is_server_port(row, col)) {
                 window.fillRectangle(
                     x, y, cell_size - cell_padding, cell_size - cell_padding,
@@ -104,7 +104,7 @@ void GraphicsDisplay::drawBoard() {
     }
 }
 
-void GraphicsDisplay::drawLink(
+void GraphicsDisplay::draw_link(
     int x, int y, char symbol, bool visible, LinkType type
 ) {
     const int colour{!visible
@@ -116,7 +116,7 @@ void GraphicsDisplay::drawLink(
     window.drawString(x + 16, y + 28, std::string(1, symbol));
 }
 
-void GraphicsDisplay::drawPlayerInfo(PlayerID who) {
+void GraphicsDisplay::draw_player_info(PlayerID who) {
     const int player_number{who == PlayerID::P1 ? 1 : 2};
     const int y{78 + (player_number - 1) * 226};
     const std::string heading{"Player " + std::to_string(player_number) + ":"};
@@ -132,10 +132,14 @@ void GraphicsDisplay::drawPlayerInfo(PlayerID who) {
     window.drawString(info_x, y + 22, downloaded);
     window.drawString(info_x, y + 44, abilities);
 
+    const PlayerID information_viewer{
+        show_active_player_info ? game->get_current_player() : viewer
+    };
+
     const std::vector<const Link *> links{game->get_player_links(who)};
-    for (int i{0}; i < 8; ++i) {
+    for (int i{0}; i < links.size(); ++i) {
         const Link *link{links[i]};
-        const bool own_link{is_own_link(viewer, link->get_id())};
+        const bool own_link{is_own_link(information_viewer, link->get_id())};
         const int col{i / 4};
         const int row{i % 4};
         const int x{info_x + col * 145};

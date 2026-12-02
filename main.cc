@@ -45,6 +45,7 @@ int main(int argc, char *argv[]) {
     std::string link2_file{};
 
     bool graphics{false};
+    bool dual_graphics{false};
 
     std::srand(std::time(nullptr)); // seed randomness
 
@@ -53,6 +54,8 @@ int main(int argc, char *argv[]) {
 
         if (arg == "-graphics") {
             graphics = true;
+        } else if (arg == "-dualgraphics"){
+            dual_graphics = true;
         } else if (
             arg == "-link1" || arg == "-link2" || arg == "-ability1" || arg == "-ability2"
         ) {
@@ -105,8 +108,12 @@ int main(int argc, char *argv[]) {
         TextDisplay text_display{&game, std::cout};
         Controller controller{game};
 
-        if (graphics) {
-            // auto displays = GraphicsDisplay::create_player_displays(&game);
+        if (dual_graphics) {
+            GraphicsDisplay p1_display{&game, PlayerID::P1};
+            GraphicsDisplay p2_display{&game, PlayerID::P2};
+
+            controller.run();
+        } else if (graphics) {
             GraphicsDisplay graphics_display{&game};
             controller.run();
         } else {
